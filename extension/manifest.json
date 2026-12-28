@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Cue",
+  "version": "0.9.0",
+  "description": "Save and add your own context on Claude, ChatGPT and Gemini, only when you click.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8080/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "options_page": "options.html"
+}
